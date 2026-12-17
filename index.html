@@ -322,7 +322,8 @@ p { color:var(--tip-muted); line-height:1.5; }
 .record { display:grid; gap:8px; }
 .scoregrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
 .score { font-size:var(--tip-type-body); font-variant-numeric:tabular-nums; padding:8px 4px; }
-.score:active,.feeling.selected { background:var(--tip-action-primary); color:var(--tip-action-text); border-color:var(--tip-action-primary); }
+.score.tip-button--secondary:active:not(:disabled),.feeling.selected.tip-button--secondary:not(:disabled) { background:var(--tip-action-primary); color:var(--tip-action-text); border-color:var(--tip-action-primary); }
+@media(hover:hover) and (pointer:fine) { .feeling.selected.tip-button--secondary:not(:disabled):hover { background:var(--tip-action-primary); } }
 .controls { position:sticky; bottom:0; z-index:5; background:var(--tip-bg); padding:8px 0 max(8px,var(--tip-safe-bottom)); }
 .result { font-size:clamp(2.5rem,12vw,3.5rem); line-height:1.05; font-weight:800; letter-spacing:-.045em; font-variant-numeric:tabular-nums; color:var(--tip-text); }
 .notice { background:var(--tip-surface-raised); border:1px solid var(--tip-border-subtle); border-radius:var(--tip-radius-md); padding:12px; color:var(--tip-action-primary); font-size:var(--tip-type-sm); }
@@ -602,7 +603,7 @@ function finish() {
   $('completeCopy').textContent=`${names[context]} · ${p.type==='SWING'?'Swing':'Skill'} · Level ${completedLevel}`;
   $('resultLabel').textContent=p.type==='SKILL'?'Score · met goal':'Practice complete';
   $('result').textContent=p.type==='SKILL'?`${total}/9`:`9 ${unit()}`;
-  $('completeMeta').textContent=p.type==='SKILL'?`Best recorded: ${s.best}/9 · ${state.total} TIP9s completed`:`${state.total} TIP9${state.total===1?'':'s'} completed`;
+  $('completeMeta').textContent=p.type==='SKILL'?`Best recorded: ${s.best}/9 · ${state.total} TIP9${state.total===1?'':'s'} completed`:`${state.total} TIP9${state.total===1?'':'s'} completed`;
   renderBalls('completeBalls');
   $('unlock').classList.toggle('hidden',!unlocked);
   $('unlock').textContent=unlocked?`Level ${s.level} unlocked for ${p.name}.`:'';
