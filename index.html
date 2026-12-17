@@ -1,342 +1,58 @@
 <!doctype html>
-<html lang="en" data-tip-theme="development">
+<html lang="en" data-tip-theme="development" data-tip-design-version="1.1.0">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1914">
-<meta name="description" content="TIP9 — Swing & Skill. Nine balls. One purpose. Prototype content pending professional review.">
-<title>TIP9 — Swing &amp; Skill</title>
-<style>
-
-/* TIP Design System 1.0.0 — framework-independent starter */
-:root {
-  --tip-brand-green: #08763D;
-  --tip-brand-deep: #073E28;
-  --tip-brand-forest: #062C20;
-  --tip-brand-cream: #F5F2E9;
-  --tip-brand-paper: #FFFFFF;
-  --tip-brand-ink: #101713;
-  --tip-brand-sage: #5B665F;
-  --tip-brand-soft: #EEF5F0;
-  --tip-brand-line: #D1D9D3;
-  --tip-accent-gold: #D9B975;
-  --tip-accent-lime: #D7F171;
-  --tip-achievement-gold: #DFB556;
-  --tip-wars-bg: #181B1E;
-  --tip-wars-panel: #282C30;
-  --tip-wars-panel-strong: #33383E;
-  --tip-wars-text: #F4F3EF;
-  --tip-wars-muted: #BFC3C7;
-  --tip-dev-bg: #0C1914;
-  --tip-dev-panel: #14251E;
-  --tip-dev-panel-strong: #1A3027;
-  --tip-dev-text: #F5F6F1;
-  --tip-dev-muted: #9FB0A7;
-
-  --tip-font-display: Georgia, "Times New Roman", serif;
-  --tip-font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-                 "Segoe UI", Arial, sans-serif;
-  --tip-type-xs: .8125rem; /* 13px at default 16px */
-  --tip-type-sm: .875rem; /* 14px */
-  --tip-type-body: 1rem; /* 16px */
-  --tip-type-lg: 1.125rem;
-  --tip-type-h2: 1.375rem;
-  --tip-type-h1: 1.75rem;
-  --tip-type-editorial: clamp(2rem, 5vw, 3rem);
-  --tip-type-hero: clamp(2.5rem, 7vw, 5.5rem);
-  --tip-type-stat: clamp(1.5rem, 5vw, 4rem);
-  --tip-leading-body: 1.5;
-  --tip-leading-heading: 1.15;
-
-  --tip-space-1: .25rem; /* 4px */
-  --tip-space-2: .5rem;
-  --tip-space-3: .75rem;
-  --tip-space-4: 1rem;
-  --tip-space-5: 1.25rem;
-  --tip-space-6: 1.5rem;
-  --tip-space-8: 2rem;
-  --tip-space-12: 3rem;
-  --tip-radius-sm: 4px;
-  --tip-radius-md: 8px;
-  --tip-radius-lg: 16px;
-  --tip-radius-xl: 24px;
-  --tip-radius-pill: 999px;
-  --tip-touch-target: 48px;
-  --tip-gutter: 16px;
-  --tip-layout-app: 560px;
-  --tip-layout-game-wide: 920px;
-  --tip-layout-site: 1220px;
-  --tip-shadow-popover: 0 8px 24px rgb(0 0 0 / .16);
-  --tip-motion-fast: 150ms;
-  --tip-motion-standard: 220ms;
-  --tip-safe-top: env(safe-area-inset-top, 0px);
-  --tip-safe-bottom: env(safe-area-inset-bottom, 0px);
-}
-/* Theme aliases pair foreground and background. */
-[data-tip-theme="heritage"] {
-  color-scheme: light;
-  --tip-bg: var(--tip-brand-cream);
-  --tip-surface: var(--tip-brand-paper);
-  --tip-surface-raised: var(--tip-brand-soft);
-  --tip-text: var(--tip-brand-ink);
-  --tip-muted: var(--tip-brand-sage);
-  --tip-heading: var(--tip-brand-deep);
-  --tip-border-subtle: var(--tip-brand-line);
-  --tip-border-control: #79877D;
-  --tip-action-primary: var(--tip-brand-green);
-  --tip-action-text: #FFFFFF;
-  --tip-action-hover: var(--tip-brand-deep);
-  --tip-action-active: var(--tip-brand-forest);
-  --tip-focus: var(--tip-brand-deep);
-  --tip-success: #08763D;
-  --tip-warning: #80500D;
-  --tip-error: #8A332C;
-  --tip-info: #174E75;
-  --tip-verified: #08763D;
-  --tip-disabled-bg: #EEF5F0;
-  --tip-disabled-text: #5B665F;
-}
-[data-tip-theme="competition"] {
-  color-scheme: dark;
-  --tip-bg: var(--tip-wars-bg);
-  --tip-surface: var(--tip-wars-panel);
-  --tip-surface-raised: var(--tip-wars-panel-strong);
-  --tip-text: var(--tip-wars-text);
-  --tip-muted: var(--tip-wars-muted);
-  --tip-heading: var(--tip-wars-text);
-  --tip-border-subtle: #3C4045;
-  --tip-border-control: #899097;
-  --tip-action-primary: var(--tip-accent-gold);
-  --tip-action-text: #181B1E;
-  --tip-action-hover: #E5C681;
-  --tip-action-active: #C9A761;
-  --tip-focus: var(--tip-accent-gold);
-  --tip-success: #65BC93;
-  --tip-warning: #E5C681;
-  --tip-error: #D99187;
-  --tip-info: #9CC7ED;
-  --tip-verified: #65BC93;
-  --tip-disabled-bg: #33383E;
-  --tip-disabled-text: #BFC3C7;
-}
-[data-tip-theme="development"] {
-  color-scheme: dark;
-  --tip-bg: var(--tip-dev-bg);
-  --tip-surface: var(--tip-dev-panel);
-  --tip-surface-raised: var(--tip-dev-panel-strong);
-  --tip-text: var(--tip-dev-text);
-  --tip-muted: var(--tip-dev-muted);
-  --tip-heading: var(--tip-dev-text);
-  --tip-border-subtle: #35453B;
-  --tip-border-control: #829087;
-  --tip-action-primary: var(--tip-accent-lime);
-  --tip-action-text: #102016;
-  --tip-action-hover: #E2F68D;
-  --tip-action-active: #BDD65C;
-  --tip-focus: var(--tip-accent-lime);
-  --tip-success: #65BC93;
-  --tip-warning: #E5C681;
-  --tip-error: #D99187;
-  --tip-info: #9CC7ED;
-  --tip-verified: #65BC93;
-  --tip-disabled-bg: #1A3027;
-  --tip-disabled-text: #9FB0A7;
-}
-/* Opt-in component layer. No global reset. */
-.tip-shell {
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 100vh; min-height: 100dvh;
-  background: var(--tip-bg); color: var(--tip-text);
-  font: var(--tip-type-body)/var(--tip-leading-body) var(--tip-font-ui);
-}
-.tip-container {
-  box-sizing: border-box; width: 100%;
-  max-width: var(--tip-layout-app);
-  padding-inline: var(--tip-gutter); margin-inline: auto;
-}
-.tip-container--site { max-width: var(--tip-layout-site); }
-.tip-container--game-wide { max-width: var(--tip-layout-game-wide); }
-.tip-card {
-  box-sizing: border-box; min-width: 0;
-  background: var(--tip-surface); color: var(--tip-text);
-  border: 1px solid var(--tip-border-subtle);
-  border-radius: var(--tip-radius-lg); padding: var(--tip-space-4);
-}
-.tip-card--dense { padding: var(--tip-space-3); }
-.tip-stack { display: grid; gap: var(--tip-space-3); min-width: 0; }
-.tip-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tip-space-2); }
-.tip-heading {
-  color: var(--tip-heading); margin: 0;
-  font: 700 var(--tip-type-h1)/var(--tip-leading-heading) var(--tip-font-ui);
-}
-.tip-editorial {
-  color: var(--tip-heading);
-  font: 400 var(--tip-type-editorial)/var(--tip-leading-heading) var(--tip-font-display);
-}
-.tip-muted { color: var(--tip-muted); font-size: var(--tip-type-sm); }
-.tip-number { font-variant-numeric: tabular-nums; }
-.tip-crest-field { display: inline-flex; background: #FFFFFF; border-radius: var(--tip-radius-sm); padding: var(--tip-space-2); }
-.tip-crest { display: block; max-width: 100%; height: auto; object-fit: contain; }
-.tip-button {
-  box-sizing: border-box; display: inline-flex; align-items: center;
-  justify-content: center; gap: var(--tip-space-2);
-  min-height: var(--tip-touch-target); min-width: var(--tip-touch-target);
-  max-width: 100%; padding: var(--tip-space-3) var(--tip-space-4);
-  border: 1px solid transparent; border-radius: var(--tip-radius-md);
-  font: 700 var(--tip-type-body)/1.25 var(--tip-font-ui);
-  text-align: center; text-decoration: none; white-space: normal;
-  cursor: pointer; touch-action: manipulation;
-}
-.tip-button--primary { background: var(--tip-action-primary); color: var(--tip-action-text); }
-.tip-button--secondary { background: var(--tip-surface); color: var(--tip-text); border-color: var(--tip-border-control); }
-.tip-button--ghost { background: transparent; color: var(--tip-text); text-decoration: underline; text-underline-offset: .2em; }
-.tip-button--block { width: 100%; }
-@media (hover: hover) and (pointer: fine) {
-  .tip-button--primary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--tip-action-hover); }
-  .tip-button--secondary:not(:disabled):not([aria-disabled="true"]):hover { background: var(--tip-surface-raised); }
-}
-.tip-button--primary:not(:disabled):not([aria-disabled="true"]):active { background: var(--tip-action-active); }
-.tip-button:disabled, .tip-button[aria-disabled="true"] {
-  background: var(--tip-disabled-bg); color: var(--tip-disabled-text);
-  border-color: var(--tip-border-subtle); cursor: not-allowed;
-}
-.tip-button:focus-visible, .tip-input:focus-visible, .tip-tab:focus-visible,
-.tip-link:focus-visible, .tip-icon-button:focus-visible {
-  outline: 3px solid var(--tip-focus); outline-offset: 3px;
-}
-.tip-field { display: grid; gap: var(--tip-space-2); min-width: 0; }
-.tip-label { color: var(--tip-text); font-size: var(--tip-type-sm); font-weight: 700; }
-.tip-input {
-  box-sizing: border-box; min-width: 0; width: 100%;
-  min-height: var(--tip-touch-target); padding: var(--tip-space-3);
-  border: 1px solid var(--tip-border-control); border-radius: var(--tip-radius-md);
-  color: var(--tip-text); background: var(--tip-surface);
-  font: var(--tip-type-body)/1.4 var(--tip-font-ui);
-}
-.tip-input[aria-invalid="true"] { border-color: var(--tip-error); }
-.tip-input::placeholder { color: var(--tip-muted); }
-.tip-error { color: var(--tip-error); }
-.tip-success { color: var(--tip-success); }
-.tip-warning { color: var(--tip-warning); }
-.tip-info { color: var(--tip-info); }
-.tip-verified { color: var(--tip-verified); }
-.tip-tabs { display: flex; gap: var(--tip-space-2); flex-wrap: wrap; min-width: 0; }
-.tip-tab {
-  box-sizing: border-box; min-height: var(--tip-touch-target);
-  padding: var(--tip-space-2) var(--tip-space-3);
-  background: var(--tip-surface); color: var(--tip-text);
-  border: 1px solid var(--tip-border-control); border-radius: var(--tip-radius-md);
-  font: 600 var(--tip-type-sm)/1.25 var(--tip-font-ui);
-}
-.tip-tab[aria-selected="true"], .tip-tab[aria-pressed="true"] {
-  background: var(--tip-action-primary); color: var(--tip-action-text);
-  border-color: var(--tip-action-primary);
-}
-.tip-table-scroll { overflow-x: auto; max-width: 100%; }
-.tip-table { border-collapse: collapse; width: 100%; font-size: var(--tip-type-sm); }
-.tip-table th, .tip-table td {
-  padding: var(--tip-space-3) var(--tip-space-2);
-  border-bottom: 1px solid var(--tip-border-subtle);
-  text-align: start; vertical-align: top;
-}
-.tip-table .tip-number { text-align: end; white-space: nowrap; }
-.tip-table .tip-player { overflow-wrap: anywhere; min-width: 0; }
-.tip-status {
-  color: var(--tip-text); background: var(--tip-surface-raised);
-  padding: var(--tip-space-2) var(--tip-space-3); border-radius: var(--tip-radius-md);
-}
-.tip-sticky-action {
-  position: sticky; bottom: 0; z-index: 10; background: var(--tip-bg);
-  padding: var(--tip-space-3) var(--tip-gutter)
-           calc(var(--tip-space-3) + var(--tip-safe-bottom));
-  border-top: 1px solid var(--tip-border-subtle);
-}
-@media (min-width: 768px) {
-  .tip-container--site { --tip-gutter: 32px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tip-shell .tip-animated { animation: none !important; transition: none !important; }
-}
-
-/* TIP9 — Phase 1 / product-specific layout. Shared tokens above are unchanged. */
-html { background:var(--tip-dev-bg); }
-body { margin:0; }
-*,*::before,*::after { box-sizing:border-box; }
-.shell { width:100%; max-width:var(--tip-layout-app); margin:auto; padding:max(16px,var(--tip-safe-top)) var(--tip-gutter) max(24px,var(--tip-safe-bottom)); }
-.hidden { display:none!important; }
-button { font:inherit; touch-action:manipulation; }
-button:focus-visible,summary:focus-visible { outline:3px solid var(--tip-focus); outline-offset:3px; }
-.brand { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:16px; margin-bottom:20px; border-bottom:1px solid var(--tip-border-subtle); }
-.brand-identity { display:flex; gap:10px; align-items:center; min-width:0; }
-.tip-crest { color:var(--tip-action-primary); flex:none; display:block; }
-.logo { font-weight:800; font-size:1.75rem; line-height:1; letter-spacing:-.045em; }
-.logo b { color:var(--tip-action-primary); }
-.brand-description { color:var(--tip-muted); font-size:var(--tip-type-xs); margin-top:4px; }
-.eyebrow { font-size:var(--tip-type-xs); color:var(--tip-action-primary); font-weight:750; line-height:1.35; }
-h1,h2,h3,p { margin:0; }
-h1 { font-size:clamp(1.75rem,6vw,2.25rem); line-height:1.13; letter-spacing:-.035em; overflow-wrap:anywhere; }
-h2 { font-size:var(--tip-type-h2); line-height:1.2; letter-spacing:-.02em; }
-h3 { font-size:var(--tip-type-lg); line-height:1.25; }
-p { color:var(--tip-muted); line-height:1.5; }
-.promise { color:var(--tip-text); }
-.product-endorsement { font-size:var(--tip-type-xs); color:var(--tip-muted); }
-.screen { display:grid; gap:12px; }
-.intro { display:grid; gap:8px; }
-.card-accent { background:linear-gradient(150deg,var(--tip-surface-raised),var(--tip-surface)); border-color:var(--tip-border-control); }
-.grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.mini { padding:12px; }
-.mini strong { display:block; margin-bottom:4px; }
-.small, .meta { color:var(--tip-muted); font-size:var(--tip-type-sm); line-height:1.45; }
-.label { color:var(--tip-muted); font-size:var(--tip-type-xs); font-weight:700; }
-.pill { flex:none; max-width:100%; background:var(--tip-surface-raised); color:var(--tip-action-primary); border:1px solid var(--tip-border-control); border-radius:var(--tip-radius-pill); padding:4px 9px; font-size:var(--tip-type-xs); font-weight:700; }
-.split { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-.choice { width:100%; text-align:left; cursor:pointer; display:grid; align-content:start; gap:5px; min-width:0; min-height:var(--tip-touch-target); border-color:var(--tip-border-control); }
-.choice strong { font-size:var(--tip-type-lg); line-height:1.25; }
-.choice .small { display:block; overflow-wrap:anywhere; }
-.context { min-height:88px; padding:12px; }
-.context-full { min-height:64px; }
-.context-full strong { font-size:var(--tip-type-body); }
-.choice:active { background:var(--tip-surface-raised); }
-@media(hover:hover) and (pointer:fine){ .choice:hover { background:var(--tip-surface-raised); } }
-.settings { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; justify-content:center; }
-.settings .tip-button { font-size:var(--tip-type-sm); padding:8px; }
-.steps { display:grid; gap:4px; }
-.step { display:grid; grid-template-columns:76px minmax(0,1fr); align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--tip-border-subtle); }
-.step:last-child { border:0; }
-.step strong { font-size:1.125rem; color:var(--tip-action-primary); }
-.step span { color:var(--tip-muted); font-size:var(--tip-type-sm); }
-.review-note { border-left:3px solid var(--tip-warning); padding:10px 12px; background:var(--tip-surface); border-radius:0 var(--tip-radius-md) var(--tip-radius-md) 0; font-size:var(--tip-type-sm); color:var(--tip-muted); }
-.review-note strong { color:var(--tip-warning); }
-.instruction { color:var(--tip-text); font-size:var(--tip-type-body); line-height:1.5; overflow-wrap:anywhere; }
-.goal { border-top:1px solid var(--tip-border-subtle); padding-top:12px; display:grid; gap:4px; }
-.goal strong { color:var(--tip-action-primary); font-size:var(--tip-type-sm); }
-.progress { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.progress-group { display:grid; gap:6px; background:var(--tip-surface); border:1px solid var(--tip-border-subtle); padding:8px; border-radius:var(--tip-radius-md); min-width:0; }
-.progress-group.current { border:2px solid var(--tip-action-primary); padding:7px; }
-.dots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
-.ball { display:grid; place-items:center; min-width:0; aspect-ratio:1; border:1px solid var(--tip-border-control); border-radius:50%; font-size:var(--tip-type-xs); font-weight:750; line-height:1; color:var(--tip-muted); }
-.ball.good { background:var(--tip-action-primary); color:var(--tip-action-text); border-color:var(--tip-action-primary); }
-.ball.miss { color:var(--tip-error); border-color:var(--tip-error); }
-.ball.complete { background:var(--tip-surface-raised); color:var(--tip-action-primary); }
-.group-label { font-size:var(--tip-type-xs); color:var(--tip-muted); text-align:center; overflow-wrap:anywhere; }
-.progress-group.current .group-label { color:var(--tip-action-primary); font-weight:700; }
-.record { display:grid; gap:8px; }
-.scoregrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
-.score { font-size:var(--tip-type-body); font-variant-numeric:tabular-nums; padding:8px 4px; }
-.score.tip-button--secondary:active:not(:disabled),.feeling.selected.tip-button--secondary:not(:disabled) { background:var(--tip-action-primary); color:var(--tip-action-text); border-color:var(--tip-action-primary); }
-@media(hover:hover) and (pointer:fine) { .feeling.selected.tip-button--secondary:not(:disabled):hover { background:var(--tip-action-primary); } }
-.controls { position:sticky; bottom:0; z-index:5; background:var(--tip-bg); padding:8px 0 max(8px,var(--tip-safe-bottom)); }
-.result { font-size:clamp(2.5rem,12vw,3.5rem); line-height:1.05; font-weight:800; letter-spacing:-.045em; font-variant-numeric:tabular-nums; color:var(--tip-text); }
-.notice { background:var(--tip-surface-raised); border:1px solid var(--tip-border-subtle); border-radius:var(--tip-radius-md); padding:12px; color:var(--tip-action-primary); font-size:var(--tip-type-sm); }
-.visually-hidden { position:absolute!important; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
-@media(max-width:360px) { .brand { gap:6px; } .brand-identity { gap:6px; } .tip-crest { width:32px; height:35px; } .context { padding:10px; } .context strong { font-size:var(--tip-type-body); } .progress-group { padding:6px; } .progress-group.current { padding:5px; } }
-@media(max-height:500px) and (orientation:landscape) { .brand { margin-bottom:12px; padding-bottom:8px; } .controls { position:static; } }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0C1914">
+<meta name="description" content="TIP9 — Swing &amp; Skill. Nine balls. One purpose. Focused practice for golfers. Prototype content pending professional review.">
+<title>TIP9 — Swing &amp; Skill | The Irish Par</title>
+<link rel="icon" href="./identity/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="./identity/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./identity/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./identity/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TIP9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Irish Par">
+<meta property="og:title" content="TIP9 — Swing &amp; Skill | The Irish Par">
+<meta property="og:description" content="Swing &amp; Skill. Nine balls. One purpose. Focused practice for golfers. Product preview; professional content review pending.">
+<meta property="og:url" content="https://gavinolearygh.github.io/TIP9_v0.1/">
+<meta property="og:image" content="https://gavinolearygh.github.io/TIP9_v0.1/identity/tip9-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TIP9 — Swing &amp; Skill | The Irish Par">
+<meta name="twitter:description" content="Swing &amp; Skill. Nine balls. One purpose. Focused practice for golfers. Product preview; professional content review pending.">
+<meta name="twitter:image" content="https://gavinolearygh.github.io/TIP9_v0.1/identity/tip9-share.png">
+<link rel="canonical" href="https://gavinolearygh.github.io/TIP9_v0.1/">
+<link rel="stylesheet" href="./design-v1.1/design.css">
+<link rel="stylesheet" href="./design-v1.1/tip9.css">
+<link rel="stylesheet" href="./design-v1.1/tip-shell-v1.1.css">
 </head>
 <body>
-<main class="shell tip-shell" data-tip-theme="development">
-<header class="brand">
-  <div class="brand-identity"><svg class="tip-crest" viewBox="0 0 24 26" width="40" height="44" aria-hidden="true" focusable="false"><path d="M3 2.5 Q7.5 5.2 12 2.5 Q16.5 5.2 21 2.5 V13 C21 17.8 18.3 20.2 12 24 C5.7 20.2 3 17.8 3 13 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><div class="logo" aria-label="TIP9">TIP<b>9</b></div><div class="brand-description">Swing &amp; Skill</div></div></div>
-</header>
+<div class="app-shell tip-shell" id="appShell" data-session-active="false">
+<header class="tip-app-header" id="appHeader">
+    <div class="tip-app-header__row">
+      <a class="tip-app-header__identity" href="./" id="tipHomeLink" aria-label="TIP9 home">
+        <span class="tip-app-header__mark" aria-hidden="true"><svg viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path d="M3 2.5 Q7.5 5.2 12 2.5 Q16.5 5.2 21 2.5 V13 C21 17.8 18.3 20.2 12 24 C5.7 20.2 3 17.8 3 13 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span class="tip-app-header__copy"><span class="tip-app-header__name">TIP<strong>9</strong></span><span class="tip-app-header__descriptor">Swing &amp; Skill</span></span>
+      </a>
+      <button class="tip-app-header__menu" id="tip-products-toggle" type="button" aria-label="Explore TIP products" aria-expanded="false" aria-controls="tip-product-navigation">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+    </div>
+    <nav class="tip-product-nav" id="tip-product-navigation" aria-label="TIP products" hidden>
+      <div class="tip-product-nav__head"><h2>Explore The Irish Par</h2><button class="tip-product-nav__close" type="button" id="tip-products-close" aria-label="Close product navigation">×</button></div>
+      <a class="tip-product-nav__link" href="https://www.theirishpar.com/" data-tip-external><span>The Irish Par<small>Golf. Beyond the Course.</small></span><span aria-hidden="true">↗</span></a>
+      <h3>TIP Games</h3>
+      <a class="tip-product-nav__link" href="https://www.theirishpar.com/DailyChallenge/" data-tip-external><span>TIPDaily<small>Daily Challenge</small></span><span aria-hidden="true">↗</span></a>
+      <a class="tip-product-nav__link" href="https://gavinolearygh.github.io/TIPWars/" data-tip-external><span>TIPWars<small>Golf Strategy Simulation</small></span><span aria-hidden="true">↗</span></a>
+      <h3>TIPOS</h3>
+      <a class="tip-product-nav__link" href="https://gavinolearygh.github.io/TIPOS_V3.0/" data-tip-external><span>TIPCoach<small>Tell · Ask · Explore</small></span><span aria-hidden="true">↗</span></a>
+      <a class="tip-product-nav__link" href="https://gavinolearygh.github.io/TIP7_v0.1/" data-tip-external><span>TIP7<small>Stretch &amp; Strength</small></span><span aria-hidden="true">↗</span></a>
+      <span class="tip-product-nav__link tip-product-nav__current" aria-current="page"><span>TIP9<small>Swing &amp; Skill</small></span><span class="tip-product-nav__status">Current</span></span>
+    </nav>
+  </header>
+<main class="shell" id="tip9Main">
 <section id="welcome" class="screen hidden" aria-labelledby="welcomeTitle">
   <div class="intro">
     <p class="product-endorsement">TIPOS · Build the Player.</p>
@@ -447,7 +163,9 @@ p { color:var(--tip-muted); line-height:1.5; }
   <div id="feel" class="tip-stack hidden"><h2>How did that feel?</h2><div class="grid2"><button type="button" class="feeling tip-button tip-button--secondary" data-feel="Felt Good" aria-pressed="false">Felt Good</button><button type="button" class="feeling tip-button tip-button--secondary" data-feel="Keep Working" aria-pressed="false">Keep Working</button></div></div>
   <button type="button" class="tip-button tip-button--primary tip-button--block hidden" id="done">Back to home</button>
 </section>
+<footer class="master-footer">The Irish Par · Golf. Beyond the Course.</footer>
 </main>
+</div>
 <script src="tip9_data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -644,5 +362,7 @@ $('how').onclick=()=>{$('startTip9').textContent='Back to home';show('welcome');
 $('reset').onclick=()=>{if(confirm('Reset all TIP9 prototype progress?')){localStorage.removeItem(STORE);location.reload();}};
 if(state.seen)home();else show('welcome');
 </script>
+<script defer src="./design-v1.1/product-nav.js"></script>
+<script defer src="./design-v1.1/tip9-shell.js"></script>
 </body>
 </html>

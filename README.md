@@ -1,4 +1,4 @@
-# TIP9 v0.3 — 2027 brand alignment
+# TIP9 v0.4 — Design System 1.1.0
 
 **Nine balls. One purpose.**
 
@@ -56,3 +56,14 @@ The current programming source is `TIP9_Programming_Master_v2_Context_Model.xlsx
 - **Desktop Pages smoke test:** live cloud Chrome at 1363 × 936 CSS px displayed the new crest, home, recommendation, setup, three-block progress and completion. Skill test 3+2+2 = 7/9 unlocked Level 2; No Ball Swing recorded 0/3 then 1/3 (Reset/Reinforce responses), completed 9 reps and selected Felt Good. Fixed a selected-button hover contrast conflict seen in the test. Main active-practice targets measured 48px tall.
 - **Preview limitations:** local Chromium executable was unavailable, and the cloud browser exposes no mobile viewport resizing. Actual mobile device layout, zoom, screen reader and field testing remain to be validated. The original programming has not received teaching-professional approval. Media, review provenance, drill-specific progression/measurement rules, context-specific content suitability, the definition of nine attempts for Up & Down, and broader TIPOS integration remain deferred. No production or professional approval implied.
 - **Rollback:** original baseline commit `ec9b97eba4ba6d5ed307a05ecc3bf0de2e251708`. Revert the Phase 1 commit if necessary; no persistence migration.
+
+
+## V1.1 release — 17 December 2026
+
+- **Product Preview**: TIP9 — Swing & Skill, TIPOS Development. Design System **1.1.0**.
+- Reference: TIP7 commit `e4867caa547a927e6fc972c89438ffb65907eb04`; TIPCoach live V1.1 header. Shared CSS, shell CSS and disclosure JS are copied byte-for-byte into `design-v1.1/`, locally maintained. Product-specific styles and shell glue are separate.
+- Normal header matches the 64/36/20/12/16/8/48/560/24 contract; the original outline path and lime accent are unchanged. Master original crest is used for browser identity. Product-specific social preview uses original crest; no new PWA or shared runtime dependencies.
+- During play, transition and completion/reflection, the discovery header is hidden and the existing end/ready/score/feedback/local home actions remain available. Normal header and local home return on finishing or cancelling.
+- Practice engine inline script and `tip9_data.js` are byte-for-byte unchanged from baseline `4f7b7f1dc1349422699c286c292386601aae4eef`. Existing `tip9StateV2` state (completion, level, best, last, feedback and recent recommendations) is preserved; no storage migration. Existing unfinished session behavior is unchanged (not persisted across reload).
+- Run source tests with `node tests/phase1.cjs`; run browser checks with Playwright 1.51.1 (`npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install chromium && node tests/browser.mjs`). The validation workflow runs on the candidate branch before updating Pages.
+- Test and compliance record: [V1.1 checklist](docs/V1.1-compliance.md). Professional review of instructions remains pending. This is a Pages review, not a production release.
