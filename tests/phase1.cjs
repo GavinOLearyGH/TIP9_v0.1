@@ -87,3 +87,18 @@ for(const p of catalog)for(const c of p.contexts)for(const lvl of [1,2,3])for(co
 check(`all ${paths} drill/context/level/outcome paths match baseline blocks, feedback, scores, unlocks and storage`,()=>{assert(paths>300)});
 check('a completed session survives reload',()=>{e=env(html,initial);e.run("context='green';openPractice('SK01');buildBlocks();transition(3)");e.click('ready');e.run('transition(2)');e.click('ready');e.run('transition(2)');const saved=e.saved();const r=env(html,saved);assert.equal(r.map.total.textContent,'13 TIP9s completed');assert.equal(r.saved().practice.SK01.level,3)});
 console.log(`PASS ${passed} QA groups; ${paths} parity paths; syntax, unique IDs, exact shared CSS and crest checked.`);
+
+ // The unchanged live URL is the no-script and non-Pages fallback; Pages gets the test build only.
+ {
+  const code=html.match(/<script data-tip-preview-navigation>([\s\S]*?)<\/script>/)[1];
+  const live='https://www.theirishpar.com/DailyChallenge/',preview='https://gavinolearygh.github.io/TIPOS_V3.0/daily-challenge/';
+  for(const [hostname,expected] of [['gavinolearygh.github.io',preview],['www.theirishpar.com',live],['theirishpar.com',live],['localhost',live],['gavinolearygh.github.io.example.net',live]]){
+   const link={href:live,setAttribute(key,value){if(key!=='href')throw Error(key);this.href=value;}};
+   new Function('location','document',code)({hostname},{querySelector:selector=>{
+     if(selector!=='#tip-product-navigation a[data-tip-external][href="'+live+'"]')throw Error(selector);
+     return link;
+   }});
+   if(link.href!==expected)throw Error('Incorrect TIPDaily navigation for '+hostname);
+  }
+  console.log('PASS TIPDaily Pages-only preview link and production fallback');
+ }
