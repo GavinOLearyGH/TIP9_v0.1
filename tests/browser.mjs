@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 const baseline=execFileSync('git',['show','4f7b7f1dc1349422699c286c292386601aae4eef:index.html'],{encoding:'utf8'});
-const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.ico':'image/x-icon'};
+const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.ico':'image/x-icon'};
 const server=createServer((req,res)=>{try{const u=new URL(req.url,'http://localhost').pathname;const f=u==='/'?'index.html':u.slice(1);res.setHeader('content-type',MIME[path.extname(f)]||'application/octet-stream');res.end(f==='baseline.html'?baseline:readFileSync(f));}catch{res.writeHead(404);res.end('Not found');}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
@@ -41,7 +41,7 @@ async function screenshotComparison(pages,label,width){
  await q.setContent('<html><body style="margin:0;background:#0c1914;color:#9fb0a7;font:14px system-ui;display:flex">'+imgs.map((img,i)=>'<div style="width:'+Math.min(width,560)+'px;box-sizing:border-box"><div style="padding:6px 16px">'+['TIPCoach','TIP7','TIP9'][i]+'</div><img style="display:block;width:100%" src="data:image/png;base64,'+img+'"></div>').join('')+'</body></html>');
  await snap(q,label+'-header-comparison');await q.close();
 }
-const linksExpected=['https://www.theirishpar.com/','https://www.theirishpar.com/DailyChallenge/','https://gavinolearygh.github.io/TIPWars/','https://gavinolearygh.github.io/TIPOS_V3.0/','https://gavinolearygh.github.io/TIP7_v0.1/'];
+const linksExpected=["https://www.theirishpar.com/","https://www.theirishpar.com/DailyChallenge/","https://gavinolearygh.github.io/TIPWars/","https://gavinolearygh.github.io/TIPDots/","https://www.theirishpar.com/games/#events","https://www.theirishpar.com/DailyChallenge/#tgn","https://www.theirishpar.com/studio/","https://gavinolearygh.github.io/TIPOS_V3.0/","https://gavinolearygh.github.io/TIP7_v0.1/"];
 async function skill(page, label){
  await page.locator('#browse').click();await visible(page,'library');await page.locator('[data-filter="SKILL"]').click();assert.equal(await page.locator('#libraryCount').innerText(),'18 practices');await layout(page,label+' library');
  await page.locator('[data-practice="SK01"]').click();await visible(page,'setup');assert.match(await page.locator('#setupUnits').innerText(),/9 balls/);await layout(page,label+' setup');await snap(page,label+'-setup');
