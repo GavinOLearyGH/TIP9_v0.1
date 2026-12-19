@@ -26,7 +26,7 @@
 <link rel="canonical" href="https://gavinolearygh.github.io/TIP9_v0.1/">
 <link rel="stylesheet" href="./design-v1.1/design.css">
 <link rel="stylesheet" href="./design-v1.1/tip9.css">
-<link rel="stylesheet" href="./design-v1.1/practice-experience.css?v=2a">
+<link rel="stylesheet" href="./design-v1.1/practice-experience.css?v=2a1">
 <link rel="stylesheet" href="./vendor/tipcore-0.1.3/components/app-header/tip-shell-v1.1.css">
 <link rel="stylesheet" href="./vendor/tipcore-0.1.3/components/product-menu/menu.css">
 <style>.coach-handoff-note{padding:12px;border:1px solid var(--tip-border-control);border-radius:var(--tip-radius-md);line-height:1.4}.coach-handoff-note p{font-size:.875rem;color:var(--tip-muted);margin:4px 0 0}#coach9Intro[hidden],#coach9ReturnSetup[hidden],#coach9ReturnComplete[hidden]{display:none!important}</style>
@@ -86,9 +86,17 @@
   <div class="intro">
     <p class="product-endorsement">TIPOS · Build the Player.</p>
     <h1 id="homeTitle" tabindex="-1">Nine balls. One purpose.</h1>
-    <p class="promise">Make your next nine count.</p>
+    <p class="promise">Guided golf practice to improve your swing and skills, three balls at a time.</p>
   </div>
-  <button type="button" class="tip-button tip-button--primary experience-start" id="startPractice"><strong>Start a TIP9</strong><span>Three blocks of three · One focus</span></button>
+  <div class="tip-card first-nine" id="firstNine">
+    <div class="nine-preview" aria-label="Three blocks of three: learn or find, test, play">
+      <div><span class="preview-balls" aria-hidden="true"><i></i><i></i><i></i></span><strong>Find / Learn</strong></div>
+      <div><span class="preview-balls" aria-hidden="true"><i></i><i></i><i></i></span><strong>Test</strong></div>
+      <div><span class="preview-balls" aria-hidden="true"><i></i><i></i><i></i></span><strong>Play</strong></div>
+    </div>
+    <p class="small first-nine-copy">One focus. Three blocks of three.</p>
+  </div>
+  <button type="button" class="tip-button tip-button--primary experience-start" id="startPractice"><strong>Start a TIP9</strong><span>Choose where you're practicing</span></button>
   <button type="button" class="tip-card choice experience-repeat" id="repeatLast" hidden>
     <span class="eyebrow">Your last nine</span>
     <strong id="lastName"></strong>
@@ -105,12 +113,12 @@
 <section id="choose" class="screen hidden" aria-labelledby="chooseTitle">
   <div class="intro"><h1 id="chooseTitle" tabindex="-1">Where are you practicing?</h1><p>Choose your practice setting.</p></div>
   <div class="grid2" aria-label="Practice contexts">
-    <button type="button" class="tip-card choice context" data-context="range"><strong>Range</strong><span class="small">Full flight · Targets · Turf</span></button>
-    <button type="button" class="tip-card choice context" data-context="bay"><strong>Hitting Bay</strong><span class="small">Net · Simulator · Launch monitor</span></button>
+    <button type="button" class="tip-card choice context" data-context="range"><strong>Driving Range</strong><span class="small">Full ball flight · Targets · Turf</span></button>
+    <button type="button" class="tip-card choice context" data-context="bay"><strong>Indoor Bay / Simulator</strong><span class="small">Net · Simulator · Launch monitor</span></button>
     <button type="button" class="tip-card choice context" data-context="green"><strong>Putting Green</strong><span class="small">Start line · Speed · Scoring</span></button>
-    <button type="button" class="tip-card choice context" data-context="short"><strong>Short Game</strong><span class="small">Chip · Pitch · Bunker</span></button>
+    <button type="button" class="tip-card choice context" data-context="short"><strong>Short Game Area</strong><span class="small">Chip · Pitch · Bunker</span></button>
   </div>
-  <button type="button" class="tip-card choice context context-full" data-context="noball"><strong>No Ball</strong><span class="small">Nine purposeful rehearsals · Motion &amp; feel</span></button>
+  <button type="button" class="tip-card choice context context-full" data-context="noball"><strong>No Ball Practice</strong><span class="small">Nine rehearsals · Safe space to swing</span></button>
   <button type="button" class="tip-button tip-button--ghost" id="chooseBack">← Back to home</button>
 </section>
 <section id="myPracticeScreen" class="screen hidden" aria-labelledby="myPracticeScreenTitle">
@@ -123,16 +131,16 @@
   <button type="button" class="tip-button tip-button--ghost" id="reset">Reset prototype progress</button>
 </section>
 <section id="recommend" class="screen hidden" aria-labelledby="recommendTitle">
-  <div class="intro"><p class="eyebrow" id="recContext"></p><h1 id="recommendTitle" tabindex="-1">Your suggested practice</h1></div>
-  <article class="tip-card card-accent tip-stack">
-    <div class="split"><span class="eyebrow" id="recType"></span><span class="pill" id="recLevel"></span></div>
-    <h2 id="recName"></h2><p id="recDesc"></p>
-    <div class="goal"><span class="label">You need</span><p class="instruction" id="recNeed"></p></div>
-    <p class="small" id="recUnits"></p>
-    <button type="button" class="tip-button tip-button--primary tip-button--block" id="recStart">Select practice</button>
+  <div class="intro"><div class="split"><p class="eyebrow" id="recContext"></p><button type="button" class="tip-button tip-button--ghost experience-inline-back" id="changeContext">← Change setting</button></div><h1 id="recommendTitle" tabindex="-1">What would you like to work on?</h1></div>
+  <article class="tip-card card-accent tip-stack suggestion-card">
+    <div class="split"><h2>Suggested practice</h2><span class="pill" id="recLevel"></span></div>
+    <div class="tip-stack suggestion-detail"><span class="eyebrow" id="recType"></span><h3 id="recName"></h3><p id="recDesc"></p><p class="small"><strong>Have ready:</strong> <span id="recNeed"></span></p><p class="small" id="recUnits"></p></div>
+    <button type="button" class="tip-button tip-button--primary tip-button--block" id="recStart">Prepare this practice</button>
+    <button type="button" class="tip-button tip-button--ghost tip-button--block" id="another">Suggest another practice</button>
   </article>
-  <div class="grid2"><button type="button" class="tip-button tip-button--secondary" id="another">Another practice</button><button type="button" class="tip-button tip-button--secondary" id="browseHere">Choose a focus</button></div>
-  <button type="button" class="tip-button tip-button--ghost" id="changeContext">← Change setting</button>
+  <div class="focus-heading"><h2>Or choose a focus</h2><p class="small">Select a practice that matches what you want to work on.</p></div>
+  <div class="tip-stack focus-list" id="focusList"></div>
+  <button type="button" class="tip-button tip-button--secondary" id="browseHere">Browse &amp; filter this setting</button>
   <p class="small">Prototype guidance · Professional review pending.</p>
 </section>
 <section id="library" class="screen hidden" aria-labelledby="libraryTitle">
@@ -143,18 +151,32 @@
   <div class="tip-stack" id="list"></div>
 </section>
 <section id="setup" class="screen hidden" aria-labelledby="setupName">
+  <button type="button" class="tip-button tip-button--ghost experience-back" id="setupBack">← Back</button>
   <div class="intro"><div class="eyebrow" id="setupType"></div><h1 id="setupName" tabindex="-1"></h1><p id="setupDesc"></p></div>
   <div id="coach9Intro" class="coach-handoff-note" hidden><strong>Suggested by TIPCoach</strong><p>Related guided practice. Check the practice context and instructions before starting.</p></div>
-  <article class="tip-card tip-stack">
-    <div><span class="label">Practice context</span><div class="tip-tabs" id="setupContexts" aria-label="Select a compatible practice context"></div></div>
-    <div class="goal"><span class="label">You need</span><p class="instruction" id="setupNeed"></p></div>
+  <article class="tip-card tip-stack setup-preparation">
+    <h2>Have ready</h2>
+    <p class="instruction" id="setupNeed"></p>
+    <div class="goal"><span class="label">Practice setting</span><div class="tip-tabs" id="setupContexts" aria-label="Select a compatible practice context"></div></div>
     <div class="split"><span class="pill" id="setupLevel"></span><span class="small" id="setupUnits"></span></div>
-    <div class="goal"><strong>First block · What to do</strong><p class="instruction" id="setupInstruction"></p><strong>Success</strong><p id="setupGoal"></p></div>
-    <button type="button" class="tip-button tip-button--primary tip-button--block" id="begin">Start practice</button>
   </article>
+  <article class="tip-card tip-stack setup-preparation">
+    <h2>Your first three</h2>
+    <div><span class="label">What to do</span><p class="instruction" id="setupInstruction"></p></div>
+    <div class="goal"><strong>Success</strong><p class="instruction" id="setupGoal"></p></div>
+  </article>
+  <article class="tip-card tip-stack setup-preparation">
+    <h2>How your nine works</h2>
+    <div class="nine-preview" aria-label="Three blocks of three">
+      <div><span class="preview-balls" aria-hidden="true"><i></i><i></i><i></i></span><strong id="setupStageFirst">First 3</strong><span class="small">First 3</span></div>
+      <div><span class="preview-balls" aria-hidden="true"><i></i><i></i><i></i></span><strong>Test</strong><span class="small">Next 3</span></div>
+      <div><span class="preview-balls" aria-hidden="true"><i></i><i></i><i></i></span><strong>Play</strong><span class="small">Final 3</span></div>
+    </div>
+    <p class="small" id="setupGuidance"></p>
+  </article>
+  <p class="review-note"><strong>Prototype content · Professional review pending.</strong> Use a safe practice space.</p>
+  <button type="button" class="tip-button tip-button--primary tip-button--block" id="begin">Begin practice</button>
   <a id="coach9ReturnSetup" class="tip-button tip-button--ghost" hidden href="https://gavinolearygh.github.io/TIPOS_V3.0/#/home">← Back to TIPCoach</a>
-  <button type="button" class="tip-button tip-button--ghost" id="setupBack">← Choose another</button>
-  <p class="small">Prototype guidance · Use a safe practice space. Professional review pending.</p>
 </section>
 <section id="play" class="screen hidden" aria-labelledby="playName">
   <div class="intro"><div class="split"><span class="eyebrow" id="playType"></span><span class="pill" id="blockPill"></span></div><h1 id="playName" tabindex="-1"></h1></div>
@@ -199,7 +221,7 @@
     <button type="button" class="tip-button tip-button--primary tip-button--block" id="repeatPractice">Repeat practice</button>
     <button type="button" class="tip-button tip-button--secondary tip-button--block" id="chooseAnotherPractice">Choose another practice</button>
   </div>
-  <button type="button" class="tip-button tip-button--ghost tip-button--block hidden" id="done">Finish for today</button>
+  <button type="button" class="tip-button tip-button--ghost tip-button--block hidden" id="done">Finish practice</button>
 </section>
 <footer class="master-footer">The Irish Par · Golf. Beyond the Course.</footer>
 </main>
@@ -400,7 +422,7 @@ $('how').onclick=()=>{$('startTip9').textContent='Back to home';show('welcome');
 $('reset').onclick=()=>{if(confirm('Reset all TIP9 prototype progress?')){localStorage.removeItem(STORE);location.reload();}};
 if(state.seen)home();else show('welcome');
 </script>
-<script src="./practice-experience.js?v=2a"></script>
+<script src="./practice-experience.js?v=2a1"></script>
 <script src="./coach-handoff.js?v=4d"></script>
 <script defer src="./design-v1.1/product-nav.js"></script>
 <script defer src="./design-v1.1/tip9-shell.js"></script>

@@ -1,4 +1,4 @@
-/* TIP9 Phase 2A — presentation and navigation only. The practice engine and its
+/* TIP9 Phase 2A.1 — presentation and navigation only. The practice engine and its
    storage schema remain unchanged. The sidecar records a single real completion,
    never guessing a historical practice/context from recommendation history. */
 (function () {
@@ -7,6 +7,8 @@
   let last = null;
   let help = false;
   let libraryFromComplete = false;
+  let focusSelection = null;
+  const settingLabels = {range:'Driving Range',bay:'Indoor Bay / Simulator',green:'Putting Green',short:'Short Game Area',noball:'No Ball Practice'};
   try { last = JSON.parse(localStorage.getItem(LAST) || 'null'); } catch {}
   function validLast() {
     if (!last || last.version !== 1 || last.total !== state.total || !Number.isInteger(last.total) || last.total < 1 ||
@@ -29,6 +31,8 @@
   }
   function renderHomeExperience() {
     const p = validLast();
+    $('firstNine').hidden = Number(state.total || 0) > 0;
+    if (!state.total) $('total').textContent = 'Track your progress';
     $('repeatLast').hidden = !p;
     if (!p) return;
     $('lastName').textContent = p.name;
@@ -77,6 +81,65 @@
     context = last.context;
     openPractice(p.id,'repeat');
   }
+  // The original suggestion still uses the existing context pool, recommendation
+  // history and earned level. List the other compatible practices on this same
+  // screen, without re-running recommendations or saving a selection.
+  function renderFocusChoices() {
+    const list = $('focusList');
+    const setting = context;
+    const suggested = current;
+    $('recContext').textContent = settingLabels[setting] || names[setting];
+    list.replaceChildren();
+    for (const type of ['SWING','SKILL']) {
+      const choices = pool(setting).filter(p => p.type === type && p.id !== suggested);
+      if (!choices.length) continue;
+      const group = document.createElement('div');
+      group.className = 'focus-group';
+      const heading = document.createElement('h3');
+      heading.className = 'focus-group-title';
+      heading.textContent = type === 'SWING' ? 'Swing · Movement and feel' : 'Skill · Outcomes and execution';
+      group.append(heading);
+      for (const p of choices) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tip-card focus-option';
+        b.dataset.focusPractice = p.id;
+        const copy = document.createElement('span');
+        const name = document.createElement('strong');
+        const desc = document.createElement('span');
+        const arrow = document.createElement('span');
+        copy.className = 'focus-option-copy';
+        name.textContent = p.name;
+        desc.className = 'small';
+        desc.textContent = p.desc;
+        arrow.className = 'focus-chevron';
+        arrow.textContent = '›';
+        arrow.setAttribute('aria-hidden','true');
+        copy.append(name,desc);
+        b.append(copy,arrow);
+        b.onclick = () => {
+          if (screen !== 'recommend') return;
+          focusSelection = {setting,suggested};
+          context = setting;
+          openPractice(p.id,'focus');
+        };
+        group.append(b);
+      }
+      list.append(group);
+    }
+  }
+  // Preparation is a view of the existing drill data and level, not a second
+  // practice engine. Re-render the explanatory stage labels on context changes.
+  const engineRenderSetup = renderSetup;
+  renderSetup = function() {
+    engineRenderSetup();
+    const p = practice();
+    const level = Math.max(1,Math.min(3,ps(p.id).level));
+    $('setupStageFirst').textContent = level === 1 ? (p.type === 'SWING' ? 'Find' : 'Learn') : level === 2 ? 'Control' : 'Perform';
+    const activity = context === 'noball' ? 'Complete three rehearsals' : 'Hit three balls';
+    $('setupGuidance').textContent = activity + ' at a time. Then record how many met the success goal. TIP9 guides you between blocks; you decide when to continue.' +
+      (p.type === 'SWING' ? ' Reflect on how it felt at the end.' : '');
+  };
   const engineShow = show;
   show = function(id,heading) {
     const previous = screen;
@@ -86,7 +149,8 @@
       id = 'home'; heading = 'homeTitle';
     }
     if (id === 'complete' && previous === 'play' && results.length === 3) recordCompletion();
-    if (id === 'home') { libraryFromComplete = false; renderHomeExperience(); }
+    if (id === 'home') { libraryFromComplete = false; focusSelection = null; renderHomeExperience(); }
+    if (id === 'recommend') renderFocusChoices();
     if (id === 'myPracticeScreen') renderProgress();
     if (id === 'complete') renderNextNine();
     engineShow(id,heading);
@@ -115,7 +179,17 @@
     renderLibrary(context);
   };
   const originalBack = $('setupBack').onclick;
-  $('setupBack').onclick = () => setupSource === 'repeat' ? home() : originalBack();
+  $('setupBack').onclick = () => {
+    if (setupSource === 'repeat') return home();
+    if (setupSource === 'focus' && focusSelection) {
+      // Restore the actual suggestion and original setting, even if the golfer
+      // explored a different compatible setting in preparation.
+      ({setting:context,suggested:current} = focusSelection);
+      focusSelection = null;
+      return renderRecommendation();
+    }
+    originalBack();
+  };
   const originalLibraryBack = $('libraryBack').onclick;
   $('libraryBack').onclick = () => libraryFromComplete ? home() : originalLibraryBack();
   document.querySelectorAll('.feeling').forEach(b => b.addEventListener('click', () => {

@@ -14,3 +14,33 @@
 #nextNineActions { gap:10px; }
 #home #how { justify-self:center; }
 @media(max-width:360px) { .experience-utilities .choice strong { font-size:var(--tip-type-body); } }
+
+/* Phase 2A.1 — first-time orientation, direct setting focus and preparation. */
+#firstNine[hidden] { display:none!important; }
+.first-nine { display:grid; gap:12px; padding:12px; }
+.nine-preview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.nine-preview > div { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; text-align:center; }
+.nine-preview strong { color:var(--tip-text); font-size:var(--tip-type-sm); line-height:1.3; overflow-wrap:anywhere; }
+.preview-balls { display:flex; justify-content:center; align-items:center; gap:4px; width:100%; }
+.preview-balls i { width:15px; max-width:24%; aspect-ratio:1; flex:0 1 15px; border-radius:50%; background:var(--tip-action-primary); }
+.first-nine-copy { text-align:center; }
+.experience-start { justify-content:center; justify-items:center; text-align:center; }
+.experience-inline-back { padding-inline:4px; }
+.experience-back { justify-self:start; padding-inline:4px; }
+.suggestion-card { gap:8px; }
+.suggestion-card h2 { font-size:var(--tip-type-body); }
+.suggestion-detail { gap:5px; }
+.suggestion-detail h3 { font-size:var(--tip-type-h2); }
+.suggestion-detail .small strong { color:var(--tip-text); }
+.focus-heading { display:grid; gap:4px; margin-top:4px; }
+.focus-group { display:grid; gap:6px; }
+.focus-group-title { color:var(--tip-action-primary); font-size:var(--tip-type-sm); line-height:1.4; }
+.focus-option { display:flex; align-items:center; justify-content:space-between; text-align:left; gap:10px; width:100%; min-height:var(--tip-touch-target); padding:10px 12px; border-color:var(--tip-border-control); cursor:pointer; }
+.focus-option-copy { display:grid; gap:3px; min-width:0; }
+.focus-option-copy strong { color:var(--tip-text); line-height:1.25; }
+.focus-chevron { flex:none; color:var(--tip-action-primary); font-size:1.5rem; line-height:1; }
+@media(hover:hover) and (pointer:fine) { .focus-option:hover { background:var(--tip-surface-raised); } }
+.setup-preparation { gap:8px; }
+.setup-preparation h2 { font-size:var(--tip-type-lg); }
+.setup-preparation .goal { padding-top:8px; }
+.setup-preparation .nine-preview { margin-block:4px; }
