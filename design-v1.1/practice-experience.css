@@ -1,0 +1,16 @@
+/* TIP9 Phase 2A — product-specific additions; shared V1.1 foundation unchanged. */
+#repeatLast[hidden], #nextNineActions[hidden] { display:none!important; }
+.experience-start {
+  min-height:84px; display:grid; justify-items:start; align-content:center;
+  text-align:left; gap:4px; padding:16px; white-space:normal;
+}
+.experience-start strong { font-size:var(--tip-type-h2); line-height:1.2; }
+.experience-start span { font-size:var(--tip-type-sm); font-weight:600; line-height:1.35; }
+.experience-utilities .choice { min-height:92px; padding:12px; }
+.experience-repeat { padding:14px; gap:6px; }
+.experience-action { color:var(--tip-action-primary); font-weight:700; font-size:var(--tip-type-sm); padding-top:4px; }
+.experience-progress { gap:5px; }
+.experience-summary .result { font-size:2.5rem; }
+#nextNineActions { gap:10px; }
+#home #how { justify-self:center; }
+@media(max-width:360px) { .experience-utilities .choice strong { font-size:var(--tip-type-body); } }

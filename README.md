@@ -67,3 +67,12 @@ The current programming source is `TIP9_Programming_Master_v2_Context_Model.xlsx
 - Practice engine inline script and `tip9_data.js` are byte-for-byte unchanged from baseline `4f7b7f1dc1349422699c286c292386601aae4eef`. Existing `tip9StateV2` state (completion, level, best, last, feedback and recent recommendations) is preserved; no storage migration. Existing unfinished session behavior is unchanged (not persisted across reload).
 - Run source tests with `node tests/phase1.cjs`; run browser checks with Playwright 1.51.1 (`npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install chromium && node tests/browser.mjs`). The validation workflow runs on the candidate branch before updating Pages.
 - Test and compliance record: [V1.1 checklist](docs/V1.1-compliance.md). Professional review of instructions remains pending. This is a Pages review, not a production release.
+
+## Phase 2A — The Practice Experience
+
+- Start a TIP9 directly from the home screen, choose a setting, accept a suggested practice or choose a focus.
+- Practice Library and My Practice are available from home. My Practice summarizes existing recorded results, unlock levels and reflection (not a reconstructed session history).
+- Your next nine offers a repeat or another compatible practice. Repeating opens setup and uses the existing earned level rather than resetting it; no practice starts implicitly.
+- The last real completed practice is recorded separately under `tip9PracticeExperienceV1`. Existing `tip9StateV2` is unchanged, including existing progress and recommendations. No historical last practice is inferred; the repeat shortcut appears after an actual completion. A confirmed progress reset removes both keys.
+- All 26 practice families, instructional text, three-block logic, progression and TIPCoach deep links remain unchanged. Professional content review remains pending.
+- Verification: `node tests/phase1.cjs`, `node tests/phase2a.mjs`, `node tests/browser.mjs`, `node tests/coach-handoff.mjs`, `node tests/phase5-universal-menu.mjs`. Playwright browser checks run in the dedicated Phase 2A validation workflow, including eight viewport sizes and saved-data fixtures. Pages verification checks exact deployed bytes.

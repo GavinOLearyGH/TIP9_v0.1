@@ -1,0 +1,37 @@
+name: TIP9 Phase 2A practice experience
+on:
+  push:
+    branches: [tip9-phase2a-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Source parity regression
+        run: node tests/phase1.cjs
+      - name: Install Chromium
+        run: npm install --no-save --no-package-lock playwright@1.55.0 && npx playwright install --with-deps chromium
+      - name: Practice experience
+        run: node tests/phase2a.mjs
+      - name: Original full practice journeys and V1.1 layout
+        run: node tests/browser.mjs
+      - name: TIPCoach handoff
+        run: node tests/coach-handoff.mjs
+      - name: Current TIPCore and Clubhouse menu
+        run: node tests/phase5-universal-menu.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2a-browser-evidence
+          path: |
+            test-artifacts/
+            phase5-evidence/
