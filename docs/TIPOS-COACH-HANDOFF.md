@@ -1,0 +1,2 @@
+# TIP9 Coach handoff (Pages preview)
+A static `#coach=<practice ID>&context=<context>` link opens the matching existing practice setup at the saved level only when the context is eligible. Start is explicit. Normal scoring, feel, progression, and abort remain unchanged. Setup and completion provide a return to Coach home. Invalid links fall back to ordinary flow. No personal content, telemetry or shared progress. Engine script and practice data unchanged. Run `node tests/coach-handoff.mjs` with Playwright Chromium installed.
