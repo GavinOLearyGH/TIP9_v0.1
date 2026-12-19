@@ -4,12 +4,14 @@ import {readFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+// Strip only the audited 0.1.5 registry and import-query changes when comparing older release snapshots.
+const beforeBrand=(f,s)=>f==='tipcore-entry.mjs'?s.replace('./tipcore-panel.mjs?v=brand015','./tipcore-panel.mjs'):f==='tipcore-panel.mjs'?s.replace('TIPCore 0.1.5 / Registry 1.2.0','TIPCore 0.1.3 / Registry 1.1.0').replaceAll('vendor/tipcore-0.1.5/registry/','vendor/tipcore-0.1.3/registry/').replace('panel.dataset.tipcore="0.1.5"','panel.dataset.tipcore="0.1.3"'):s;
 const baseline='40338368ddc4b193b900f40e94eb314cb3899ccd';
 const original=f=>execFileSync('git',['show',baseline+':'+f],{encoding:'utf8'});
 const html=readFileSync('index.html','utf8');
 const engine=s=>[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
 assert.equal(engine(html),engine(original('index.html')),'Engine unchanged from Phase 2A');
-for(const f of ['tip9_data.js','coach-handoff.js','vendor/tipcore-0.1.4/design/focus.css','tipcore-panel.mjs'])assert.equal(readFileSync(f,'utf8'),original(f),f+' unchanged');
+for(const f of ['tip9_data.js','coach-handoff.js','vendor/tipcore-0.1.4/design/focus.css','tipcore-panel.mjs'])assert.equal(beforeBrand(f,readFileSync(f,'utf8')),original(f),f+' unchanged except exact brand registry pin');
 const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.png':'image/png','.ico':'image/x-icon','.json':'application/json'};
 const server=createServer((req,res)=>{try{const u=new URL(req.url,'http://localhost').pathname;const f=u==='/'?'index.html':u.slice(1);res.setHeader('content-type',MIME[path.extname(f)]||'application/octet-stream');res.end(readFileSync(f));}catch{res.writeHead(404);res.end('Not found');}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
