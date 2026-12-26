@@ -102,7 +102,7 @@ for(const name of engines){
   // Synthetic already-approved pilot on the same date must not add a day.
   await p.evaluate(async path=>{const core=await import(path);const e=await core.createEvent({productId:'tip7',activityType:'guided-session-completed',completionKey:'isolated-legacypilot',completedAt:'2026-12-26T12:00:00.000Z'});await core.createIndexedDBStore().record(e);},vendor);
   const mixed=await waitCount(p,++n);assert.equal(mixed.totalParticipationDays,1);assert.deepEqual(mixed.today.productIds,['tip7','tip9']);
-  await p.goto(club);await p.locator('#daily-touch[data-state=available]').waitFor();assert.match(await p.locator('#daily-touch-status').textContent(),/touched golf today/);
+  await p.goto(club);await p.locator('#install-dismiss').click();await p.locator('#daily-touch[data-state=available]').waitFor();assert.match(await p.locator('#daily-touch-status').textContent(),/touched golf today/);
   assert.equal(await p.locator('#daily-touch-current').textContent(),'1');assert.equal(await p.locator('#daily-touch-week .is-touched').count(),1);
   // Simulated separate Home Screen partition, not a physical iOS test.
   const installed=await context();await installed.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
