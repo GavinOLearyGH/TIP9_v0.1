@@ -1,0 +1,54 @@
+name: TIP9 Daily Touch integration
+on:
+  push:
+    branches: [main, tip9-daily-touch-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPCore
+          ref: 90742ca6af1aefd2ae278f22c191b10de22aaaf1
+          path: .verification/core
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cd .verification/core && node scripts/build.mjs
+      - run: node tests/daily-touch-pin.mjs .verification/core
+      - run: node tests/phase1.cjs
+      - run: node --test tests/navigation-040.test.mjs
+      - run: node tests/brand-015-source.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: GavinOLearyGH/TIPClubhouse
+          ref: c48fa9e5b33b80ad82b02667cd85ea1c4b8602ea
+          path: .verification/clubhouse
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.55.0
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node tests/daily-touch-browser.mjs .verification/clubhouse
+      - run: node tests/phase2a1.mjs
+      - run: node tests/phase2a.mjs
+      - run: node tests/browser.mjs
+      - run: node tests/coach-handoff.mjs
+      - run: node tests/phase5-universal-menu.mjs
+      - run: node tests/focus-014-browser.mjs
+      - run: BROWSER=chromium node tests/navigation-040-browser.mjs
+      - run: BROWSER=webkit node tests/navigation-040-browser.mjs
+      - run: node tests/brand-015-browser.mjs

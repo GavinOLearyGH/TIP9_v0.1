@@ -1,4 +1,4 @@
-# TIP9 v0.4 — Design System 1.1.0
+# TIP9 v0.4.1 — Daily Touch Integration · Design System 1.1.0
 
 **Nine balls. One purpose.**
 
@@ -85,3 +85,12 @@ The current programming source is `TIP9_Programming_Master_v2_Context_Model.xlsx
 - Completion says Finish practice, not Finish for today. No change to practice availability or rules.
 - Original inline engine, existing 26 families and instructions, recommendation behavior, progression, `tip9StateV2`, `tip9PracticeExperienceV1`, TIPCoach, TIPCore 0.1.4 focus and local product menu unchanged. No additional storage keys; browsing/preparation cannot award a completion. Current recommendation-history and seen metadata behavior retained.
 - The Phase 2A.1 workflow verifies eight viewports, all five setting pools, direct and suggested practice entry, preparation and context switching, no unintended completion or progress mutations, returning users, 200% text, WebKit and Chromium focus and the earlier regression suites. Pages verification compares deployed assets. Physical-device and professional-content sign-off remain pending.
+
+
+## v0.4.1 — Daily Touch Integration
+
+- TIPTraining — Build the Player. The standalone practice experience is unchanged.
+- Daily Touch Contract 1.1.0 and generated Registry 2.0.0 are independently vendored from TIPCore 0.6.0 at `90742ca6af1aefd2ae278f22c191b10de22aaaf1`; all previous component pins remain unchanged. TIPClubhouse V0.5.2 reader deployment precedes this producer.
+- One genuine three-block session, successfully saved and read back, qualifies in any of the five contexts, including zero success and no-ball rehearsals. Only trusted Begin and score actions qualify; no launch, incomplete session, feelings, historical records or reloads qualify.
+- The opaque identity is held only during the session; completion time is captured after the existing saved state validates. Optional asynchronous IndexedDB bookkeeping never delays or blocks the existing practice flow. No data migration, backfill, UI changes, external requests, accounts or cross-context sync.
+- Tests: `tests/daily-touch-pin.mjs`, `tests/daily-touch-browser.mjs` and existing regression suites. Browser tests use isolated synthetic records and the pinned TIPClubhouse checkout, including independent storage partitions. Physical mobile and installed Home Screen verification remain owner testing, not implied by automated WebKit.
